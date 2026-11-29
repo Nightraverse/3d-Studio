@@ -1,0 +1,17 @@
+# git ignore (AI generated cause I'm still tryna figure out how git works)
+# needless to say, I don't like version control. We shouldnt have gone past ctrl + z history
+
+# build output
+build/
+*.o
+*.d
+ws1main
+
+# editor and OS junk
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# ImGui window layout, rewritten on every run
+imgui.ini
