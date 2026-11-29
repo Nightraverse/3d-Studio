@@ -1,0 +1,177 @@
+└── ws1
+    ├── readme.txt
+    └── workshops
+        ├── tools
+        │   └── glcheckpoint
+        │       └── glcheckpoint.cpp
+        ├── third_party
+        │   ├── glad
+        │   │   ├── src
+        │   │   │   └── glad.c
+        │   │   └── include
+        │   │       ├── KHR
+        │   │       │   └── khrplatform.h
+        │   │       └── glad
+        │   │           └── glad.h
+        │   ├── imgui
+        │   │   ├── imgui.h
+        │   │   ├── docs
+        │   │   │   ├── CHANGELOG.txt
+        │   │   │   ├── BACKENDS.md
+        │   │   │   ├── FONTS.md
+        │   │   │   ├── README.md
+        │   │   │   ├── FAQ.md
+        │   │   │   ├── EXAMPLES.md
+        │   │   │   ├── TODO.txt
+        │   │   │   ├── SECURITY.md
+        │   │   │   └── CONTRIBUTING.md
+        │   │   ├── backends
+        │   │   │   ├── imgui_impl_qnx.cpp
+        │   │   │   ├── imgui_impl_win32.h
+        │   │   │   ├── imgui_impl_wgpu.cpp
+        │   │   │   ├── imgui_impl_dx10.cpp
+        │   │   │   ├── imgui_impl_opengl3.cpp
+        │   │   │   ├── imgui_impl_sdl2.h
+        │   │   │   ├── imgui_impl_null.h
+        │   │   │   ├── imgui_impl_osx.mm
+        │   │   │   ├── imgui_impl_opengl3_loader.h
+        │   │   │   ├── imgui_impl_metal4.h
+        │   │   │   ├── imgui_impl_glfw.h
+        │   │   │   ├── imgui_impl_allegro5.h
+        │   │   │   ├── vulkan
+        │   │   │   │   ├── build_instructions.txt
+        │   │   │   │   ├── glsl_shader.vert
+        │   │   │   │   ├── glsl_shader.frag
+        │   │   │   │   └── generate_spv.sh
+        │   │   │   ├── imgui_impl_metal.h
+        │   │   │   ├── imgui_impl_dx12.cpp
+        │   │   │   ├── imgui_impl_dx11.cpp
+        │   │   │   ├── imgui_impl_sdlrenderer2.h
+        │   │   │   ├── imgui_impl_android.cpp
+        │   │   │   ├── imgui_impl_wgpu.h
+        │   │   │   ├── imgui_impl_vulkan.cpp
+        │   │   │   ├── imgui_impl_sdlrenderer2.cpp
+        │   │   │   ├── imgui_impl_glut.cpp
+        │   │   │   ├── imgui_impl_osx.h
+        │   │   │   ├── imgui_impl_metal.mm
+        │   │   │   ├── imgui_impl_vulkan.h
+        │   │   │   ├── imgui_impl_sdlgpu3.cpp
+        │   │   │   ├── imgui_impl_win32.cpp
+        │   │   │   ├── imgui_impl_opengl2.h
+        │   │   │   ├── imgui_impl_sdlrenderer3.cpp
+        │   │   │   ├── imgui_impl_sdlgpu3.h
+        │   │   │   ├── imgui_impl_metal4.mm
+        │   │   │   ├── imgui_impl_dx9.h
+        │   │   │   ├── imgui_impl_glut.h
+        │   │   │   ├── imgui_impl_dx9.cpp
+        │   │   │   ├── imgui_impl_opengl3.h
+        │   │   │   ├── imgui_impl_qnx.h
+        │   │   │   ├── imgui_impl_sdl3.cpp
+        │   │   │   ├── imgui_impl_dx10.h
+        │   │   │   ├── imgui_impl_sdlrenderer3.h
+        │   │   │   ├── imgui_impl_opengl2.cpp
+        │   │   │   ├── imgui_impl_android.h
+        │   │   │   ├── imgui_impl_dx12.h
+        │   │   │   ├── sdlgpu3
+        │   │   │   │   ├── build_instructions.txt
+        │   │   │   │   ├── shader.frag
+        │   │   │   │   └── shader.vert
+        │   │   │   ├── imgui_impl_allegro5.cpp
+        │   │   │   ├── imgui_impl_sdl3.h
+        │   │   │   ├── imgui_impl_sdlgpu3_shaders.h
+        │   │   │   ├── imgui_impl_sdl2.cpp
+        │   │   │   ├── imgui_impl_dx11.h
+        │   │   │   ├── imgui_impl_glfw.cpp
+        │   │   │   └── imgui_impl_null.cpp
+        │   │   ├── imconfig.h
+        │   │   ├── LICENSE.txt
+        │   │   ├── imgui_internal.h
+        │   │   ├── imgui_widgets.cpp
+        │   │   ├── imstb_textedit.h
+        │   │   ├── imgui.cpp
+        │   │   ├── imstb_truetype.h
+        │   │   ├── imgui_tables.cpp
+        │   │   ├── imstb_rectpack.h
+        │   │   ├── imgui_draw.cpp
+        │   │   └── imgui_demo.cpp
+        │   └── imguifiledialog
+        │       ├── ImGuiFileDialog.h
+        │       ├── stb
+        │       │   ├── stb_image.h
+        │       │   ├── README.md
+        │       │   ├── stb_image_resize2.h
+        │       │   └── LICENSE
+        │       ├── LICENSE
+        │       ├── ImGuiFileDialog.cpp
+        │       ├── dirent
+        │       │   ├── ChangeLog
+        │       │   ├── dirent.h
+        │       │   ├── README.md
+        │       │   └── LICENSE
+        │       ├── CMakeLists.txt
+        │       ├── README.md
+        │       ├── ImGuiFileDialogConfig.h
+        │       └── Documentation.md
+        ├── build
+        │   ├── glcheckpoint
+        │   ├── tools
+        │   │   └── glcheckpoint
+        │   │       ├── glcheckpoint.d
+        │   │       ├── glcheckpoint.o
+        │   │       └── file
+        │   ├── third_party
+        │   │   └── glad
+        │   │       └── src
+        │   │           ├── glad.d
+        │   │           └── glad.o
+        │   ├── ws1
+        │   │   └── src
+        │   │       ├── shaderprogram.d
+        │   │       ├── glfwcontext.d
+        │   │       ├── main.d
+        │   │       ├── openglwindow.d
+        │   │       ├── geometryrender.d
+        │   │       ├── fileReader.d
+        │   │       ├── matrix.d
+        │   │       ├── shaderprogram.o
+        │   │       ├── openglwindow.o
+        │   │       ├── main.o
+        │   │       ├── matrix.o
+        │   │       ├── fileReader.o
+        │   │       ├── glfwcontext.o
+        │   │       └── geometryrender.o
+        │   └── ws1main
+        ├── ws1
+        │   ├── shaders
+        │   │   ├── fshader.glsl
+        │   │   └── vshader.glsl
+        │   └── src
+        │       ├── glfwcontext.cpp
+        │       ├── main.cpp
+        │       ├── glfwcontext.h
+        │       ├── 3dstudio.h
+        │       ├── shaderprogram.cpp
+        │       ├── shaderprogram.h
+        │       ├── fileReader.h
+        │       ├── fileReader.cpp
+        │       ├── matrix.cpp
+        │       ├── matrix.h
+        │       ├── geometryrender.h
+        │       ├── openglwindow.h
+        │       ├── geometryrender.cpp
+        │       └── openglwindow.cpp
+        ├── Makefile
+        ├── .gitignore
+        ├── suzanne.obj
+        ├── pyramid.obj
+        ├── sphere.obj
+        ├── sphere_large.obj
+        ├── cube_brick.obj
+        ├── half_sphere.obj
+        ├── pokeball.mtl
+        ├── pokeball.obj
+        ├── bricks.bmp
+        ├── cube.obj
+        ├── cube_brick.mtl
+        ├── teddy.obj
+        └── imgui.ini
