@@ -242,7 +242,8 @@ void OpenGLWindow::DrawGui(){
                 objFilePath = fileDialog.GetCurrentPath();
                 std::cout << "OBJ file: " << objFileName << std::endl << "Path: " << objFilePath << std::endl;
                 // changed from the original loadObj(objFileName) to match actual instance
-                onObjChosen(objFilePath + "/" + objFileName);
+                // onObjChosen(objFilePath + "/" + objFileName);
+                loadFile(objFileName);
             }
         fileDialog.Close();
         }

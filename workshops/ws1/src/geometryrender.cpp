@@ -237,15 +237,17 @@ void GeometryRender::onKey(int key, int action){
 	// one 10deg turn per press
 	if(action != GLFW_PRESS) return;
 	
+    // how much translation moves by
+    const float step = 0.1f;
 
     // for translation
     float dx = 0.0f;
     float dy = 0.0f;
     switch (key) {
-    	case GLFW_KEY_J: dx = -0.1f; break; //left
-        case GLFW_KEY_L: dx = 0.1f; break;  //right
-        case GLFW_KEY_K: dy = -0.1f; break; // down
-        case GLFW_KEY_I: dy = 0.1f; break; // up
+    	case GLFW_KEY_J: dx = -step; break; //left
+        case GLFW_KEY_L: dx = step; break;  //right
+        case GLFW_KEY_K: dy = -step; break; // down
+        case GLFW_KEY_I: dy = step; break; // up
         default: break;
 	}
 
@@ -262,19 +264,76 @@ void GeometryRender::onKey(int key, int action){
 	float degrees;
 	int axis;
 	switch (key) {
+        // model translation for part 1
 	    case GLFW_KEY_UP:    degrees =  10.0f; axis = 0;  break;
 		case GLFW_KEY_DOWN:  degrees = -10.0f; axis = 0;  break;
 		case GLFW_KEY_LEFT:  degrees = -10.0f; axis = 1; break;
 		case GLFW_KEY_RIGHT: degrees =  10.0f; axis = 1; break;
+
+        // camera translation for part 2 
+	    case GLFW_KEY_A: moveCamera(-step, 0, 0); break;
+		case GLFW_KEY_D: moveCamera(step, 0, 0);break;
+		case GLFW_KEY_E: moveCamera(0, step, 0);break;
+		case GLFW_KEY_Q: moveCamera(0, -step, 0);break;
+        case GLFW_KEY_W: moveCamera(0, 0, -step); break; // cause forward is negative. death to opengl
+		case GLFW_KEY_S: moveCamera(0, 0, step); break;
+        
         default: return;
 	}
-
-    
 
     // calling functions from the matrix.cpp file
     Mat4x4 rotation;
     makeRotation(rotation, axis, degrees * (3.14159265f / 180.0f));
     applyTransform(rotation, m_modelMat);
+
+    
+}
+
+// made a new version since the old o key handling was deleted
+void GeometryRender::loadFile(const std::string& path) { 
+    loadGeometry(path); 
+}
+
+
+// used for moveCamera function, both taken from matrix functions
+static void normalize3(float v[3]){
+    float len = std::sqrt(v[0]*v[0] + v[1]*v[1] + v[2]*v[2]);
+    v[0] /= len; v[1] /= len; v[2] /= len;
+}
+
+static void cross3(const float a[3], const float b[3], float out[3]){
+    out[0] = a[1]*b[2] - a[2]*b[1];
+    out[1] = a[2]*b[0] - a[0]*b[2];
+    out[2] = a[0]*b[1] - a[1]*b[0];
+}
+
+
+// helper function for translation
+void GeometryRender::moveCamera(float dx, float dy, float dz){
+    float x[3], y[3], z[3];
+    
+    // z = normalise p0 - pref
+    for(int i = 0; i < 3; i++){
+        z[i] = m_p0[i] - m_pref[i];
+    }
+    normalize3(z);
+
+    // x = normalise vup cross z
+    cross3(m_vup, z, x);
+    normalize3(x);
+
+    // y = z cross x
+    cross3(z, x, y);
+
+    // shift p0 and pref by the same amount
+    for(int i = 0; i < 3; i++) {
+        float s = dx * x[i] + dy * y[i] + dz * z[i];
+        m_p0[i]   += s;
+        m_pref[i] += s;
+    }
+
+    // rebuild viewing function
+    view(m_viewMat, m_p0, m_pref, m_vup);
 }
 
 

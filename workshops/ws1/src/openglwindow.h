@@ -72,8 +72,8 @@ public:
     float obliqueScale = 0.0f;
     float obliqueAngleRad = pi_f/4.0f;
     int projType = 0;
-
-
+    
+    virtual void loadFile(const std::string& path) {}
 protected:
     // For debugging
     bool m_verbose = false;
@@ -81,8 +81,6 @@ protected:
     
     // for rotation with mouse buttons
     virtual void onKey(int key, int action){}
-    
-    virtual void onObjChosen(const std::string& path) {}
     
     // moved from private to easily access from geometryrender
     int m_windowWidth = 0;

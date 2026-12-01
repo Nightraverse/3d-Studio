@@ -24,7 +24,9 @@ GeometryRender(const GlfwContext &ctx, std::filesystem::path shaderDir,
     
     void initialize();
     virtual void display() override;
-
+    void loadFile(const std::string& path) override;
+    void moveCamera(float dx, float dy, float dz);
+    
 private:
     // Created in initialize(); null until then
     std::unique_ptr<ShaderProgram> m_shader;
