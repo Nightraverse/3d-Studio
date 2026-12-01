@@ -18,7 +18,7 @@
 
 class GeometryRender : public OpenGLWindow {
 public:
-    GeometryRender(const GlfwContext &ctx, std::filesystem::path shaderDir,
+GeometryRender(const GlfwContext &ctx, std::filesystem::path shaderDir,
 	std::string title, int width, int height, bool verbose = false);    
     ~GeometryRender() override;
     
@@ -47,9 +47,15 @@ private:
     
     // defining the m_modelMat
     Mat4x4 m_modelMat = {
-    	1.0, 0.0, 0.0, 0.0,
+    	1.0, 0.0, 0.0, 0.0, 
     	0.0, 1.0, 0.0, 0.0,
     	0.0, 0.0, 1.0, 0.0,
     	0.0, 0.0, 0.0, 1.0
     };
+
+    // camera for part 2
+    float m_p0[3] = {0.0f, 0.0f, 2.0f};
+    float m_pref[3] = {0.0f, 0.0f, 0.0f};
+    float m_vup[3] = {0.0f, 1.0f, 0.0f};
+    Mat4x4 m_viewMat;
 };

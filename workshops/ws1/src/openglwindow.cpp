@@ -251,16 +251,15 @@ void OpenGLWindow::DrawGui(){
 
     if (ImGui::CollapsingHeader("Projection")) {
         const char* items[] = {"Perspective", "Parallel" };
-        static int proj_current_idx = 0;
 
-        if (ImGui::Combo("projection", &proj_current_idx, items, IM_ARRAYSIZE(items), IM_ARRAYSIZE(items)));
+        if (ImGui::Combo("projection", &projType, items, IM_ARRAYSIZE(items), IM_ARRAYSIZE(items)));
 
-        if (proj_current_idx == 0) {
+        if (projType == 0) {
             ImGui::SliderFloat("Field of view",&fov, 20.0f, 160.0f, "%1.0f", flags);
             ImGui::SliderFloat("Far",&farplane, 1.0f, 1000.0f, "%1.0f", flags);
         }
 
-        if (proj_current_idx == 1) {
+        if (projType == 1) {
             ImGui::SliderFloat("Top",&top, 1.0f, 100.0f, "%.1f", flags);
             ImGui::SliderFloat("Far",&farplane, 1.0f, 1000.0f, "%1.0f", flags);
             ImGui::SliderFloat("Oblique scale",&obliqueScale, 0.0f, 1.0f, "%.1f", flags);

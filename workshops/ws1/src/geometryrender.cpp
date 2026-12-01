@@ -6,7 +6,6 @@
  */
  
  
- 
  // to access the faceVertex and Model struct
 #include "fileReader.h"
 #include <stdexcept>
@@ -50,6 +49,9 @@ void GeometryRender::initialize()
     m_shader->loadSources();
     // Compile and link the shaders. Will throw an exception for failure.
     m_shader->compileShaders();
+
+    // initialises the viewing angle 
+    view(m_viewMat, m_p0, m_pref, m_vup);
 
     // Load the vertex data
     if (!loadGeometry("cube.obj")) {
@@ -165,9 +167,39 @@ glVertexArrayAttribBinding(m_vao, attribIndex, bindingIndex);
 
 // Render object
 void GeometryRender::display(){
-    if (!m_shader){ throw std::logic_error("GeometryRender::initialize() must be called before display()"); }
+
+    if (!m_shader){ 
+        throw std::logic_error("GeometryRender::initialize() must be called before display()"); 
+    }
+
+    // height is 0 when window is minimised, this stops crashing because of that
+    if (m_windowHeight <= 0) return;
+
+    const float nearPlane = 0.1f;
+    float aspect = static_cast<float>(m_windowWidth) / static_cast<float>(m_windowHeight);
+    
+    // top, bottom, right, left, same logic as perspective methods in matrix.cpp
+    float t, b, r, l;
+    Mat4x4 P;
+
+
+    if(projType == 0){
+        float fovRad = fov * pi_f / 180.0f;
+        t = nearPlane * std::tan(fovRad / 2.0f);
+        b = -t;
+        r = t * aspect;
+        l = -r;
+        perspective(P, l, r, b, t, nearPlane, farplane);
+    } else {
+        t = top;
+        b = -t;
+        r = t * aspect;
+        l = -r;
+        parallel(P, l, r, b, t, nearPlane, farplane, obliqueScale, obliqueAngleRad);
+    }
 
     
+
     // Make the correct context current.
     makeCurrent();
 
@@ -179,7 +211,9 @@ void GeometryRender::display(){
     
     // Transfer the model matrix to the shader.
     m_shader->setUniform("M", m_modelMat, GL_FALSE); // MOVED FROM initialize()
-    
+    m_shader->setUniform("V", m_viewMat, GL_FALSE);   // for changing viewing angle
+    m_shader->setUniform("P", P, GL_FALSE); // something about the perspectives
+
     glBindVertexArray(m_vao);
     
     // Draw primitives as triangles (GL_TRIANGLES). Read
@@ -203,21 +237,6 @@ void GeometryRender::onKey(int key, int action){
 	// one 10deg turn per press
 	if(action != GLFW_PRESS) return;
 	
-
-    if(key == GLFW_KEY_O){
-        std::cout << "Obj filename: " << std::flush;
-        std::string filename;
-        if(std::getline(std::cin, filename) && !filename.empty()) {
-            if(!loadGeometry(filename)) {
-                std::cerr << "Could not load " << filename << "; keeping the current model. \n"; 
-            }
-        }
-        //return;
-    }
-
-
-
-    // CANT BE BELOW HERE - doesnt affect drawing
 
     // for translation
     float dx = 0.0f;

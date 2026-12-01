@@ -21,6 +21,18 @@ CHECK_SRCS = $(wildcard tools/glcheckpoint/*.cpp)
 WS1_SRCS   = $(wildcard ws1/src/*.cpp)
 WS1_SHADER_DIR = ws1/shaders/
 
+# for part 2 of assignment, i think this can go here
+IMGUI_DIR = third_party/imgui
+IMGUI_SRC = $(wildcard $(IMGUI_DIR)/*.cpp \
+	$(IMGUI_DIR)/backends/imgui_impl_glfw.cpp \
+	$(IMGUI_DIR)/backends/imgui_impl_opengl3.cpp)
+
+IMGUI_FILE_DIALOG_DIR = third_party/imguifiledialog
+IMGUI_FILE_DIALOG_SRC = $(wildcard $(IMGUI_FILE_DIALOG_DIR)/*.cpp)
+
+CPPS = $(WS1_SRCS) $(IMGUI_SRC) $(IMGUI_FILE_DIALOG_SRC)
+
+
 # ---- Objects and dependency files -----------------------------------------
 # build/<path of source>.o, so the source tree stays clean
 GLAD_OBJ   = $(GLAD_SRC:%.c=$(BUILD_DIR)/%.o)
@@ -96,13 +108,3 @@ clean:
 	rm -rf $(BUILD_DIR)
 
 
-# for part 2 of assignment, i think this can go here
-IMGUI_DIR = third_party/imgui
-IMGUI_SRC = $(wildcard $(IMGUI_DIR)/*.cpp \
-	$(IMGUI_DIR)/backends/imgui_impl_glfw.cpp \
-	$(IMGUI_DIR)/backends/imgui_impl_opengl3.cpp)
-
-IMGUI_FILE_DIALOG_DIR = third_party/imguifiledialog
-IMGUI_FILE_DIALOG_SRC = $(wildcard $(IMGUI_FILE_DIALOG_DIR)/*.cpp)
-
-CPPS = $(WS1_SRCS) $(IMGUI_SRC) $(IMGUI_FILE_DIALOG_SRC)

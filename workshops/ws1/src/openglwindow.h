@@ -71,7 +71,7 @@ public:
     float top = 1.0f;
     float obliqueScale = 0.0f;
     float obliqueAngleRad = pi_f/4.0f;
-    
+    int projType = 0;
 
 
 protected:
@@ -84,13 +84,16 @@ protected:
     
     virtual void onObjChosen(const std::string& path) {}
     
+    // moved from private to easily access from geometryrender
+    int m_windowWidth = 0;
+    int m_windowHeight = 0;
+    
 private:
     static void framebufferSizeCallback(GLFWwindow* w, int width, int height);	
     	
     // Store the window pointer and size
     GLFWwindow* m_window = nullptr;
-    int m_windowWidth = 0;
-    int m_windowHeight = 0;
+    
     
     // for rotation with mouse buttons
     static void keyCallBack(GLFWwindow* w, int key, int scancode, int action, int mods);
