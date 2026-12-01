@@ -232,43 +232,27 @@ void GeometryRender::display(){
 }
 
 
-// HANDLING KEY BOUND ROTATIONS
+// HANDLING KEY BOUND TRANSFORMATIONS
 void GeometryRender::onKey(int key, int action){
 	// one 10deg turn per press
 	if(action != GLFW_PRESS) return;
 	
     // how much translation moves by
     const float step = 0.1f;
-
-    // for translation
     float dx = 0.0f;
     float dy = 0.0f;
+    float degrees = 0.0f;
+	int axis = 0;
+    
+
+    // handles all key binds
     switch (key) {
+
+        // model translation for part 1
     	case GLFW_KEY_J: dx = -step; break; //left
         case GLFW_KEY_L: dx = step; break;  //right
         case GLFW_KEY_K: dy = -step; break; // down
         case GLFW_KEY_I: dy = step; break; // up
-        default: break;
-	}
-
-
-    if (dx != 0.0f || dy != 0.0f){
-        Mat4x4 translation;
-        makeTranslation(translation, dx, dy, 0.0f);
-        applyTransform(translation, m_modelMat);
-        return;
-    }
-
-
-    // for rotation
-	float degrees;
-	int axis;
-	switch (key) {
-        // model translation for part 1
-	    case GLFW_KEY_UP:    degrees =  10.0f; axis = 0;  break;
-		case GLFW_KEY_DOWN:  degrees = -10.0f; axis = 0;  break;
-		case GLFW_KEY_LEFT:  degrees = -10.0f; axis = 1; break;
-		case GLFW_KEY_RIGHT: degrees =  10.0f; axis = 1; break;
 
         // camera translation for part 2 
 	    case GLFW_KEY_A: moveCamera(-step, 0, 0); break;
@@ -277,15 +261,29 @@ void GeometryRender::onKey(int key, int action){
 		case GLFW_KEY_Q: moveCamera(0, -step, 0);break;
         case GLFW_KEY_W: moveCamera(0, 0, -step); break; // cause forward is negative. death to opengl
 		case GLFW_KEY_S: moveCamera(0, 0, step); break;
-        
-        default: return;
+
+        // model rotation for part 1
+        case GLFW_KEY_UP:    degrees =  10.0f; axis = 0;  break;
+		case GLFW_KEY_DOWN:  degrees = -10.0f; axis = 0;  break;
+		case GLFW_KEY_LEFT:  degrees = -10.0f; axis = 1; break;
+		case GLFW_KEY_RIGHT: degrees =  10.0f; axis = 1; break;
+
+        default: break;
 	}
 
-    // calling functions from the matrix.cpp file
-    Mat4x4 rotation;
-    makeRotation(rotation, axis, degrees * (3.14159265f / 180.0f));
-    applyTransform(rotation, m_modelMat);
 
+    if (dx != 0.0f || dy != 0.0f) {
+        Mat4x4 translation;
+        makeTranslation(translation, dx, dy, 0.0f);
+        applyTransform(translation, m_modelMat);
+        return;
+    }
+
+    if (degrees != 0.0f) {
+        Mat4x4 rotation;
+        makeRotation(rotation, axis, degrees * (3.14159265f / 180.0f));
+        applyTransform(rotation, m_modelMat);
+    }
     
 }
 
@@ -325,15 +323,60 @@ void GeometryRender::moveCamera(float dx, float dy, float dz){
     // y = z cross x
     cross3(z, x, y);
 
-    // shift p0 and pref by the same amount
-    for(int i = 0; i < 3; i++) {
+    cameraAxes(x, y, z);
+
+    for (int i = 0; i < 3; i++) {
         float s = dx * x[i] + dy * y[i] + dz * z[i];
         m_p0[i]   += s;
         m_pref[i] += s;
     }
-
-    // rebuild viewing function
+    
     view(m_viewMat, m_p0, m_pref, m_vup);
 }
 
 
+void GeometryRender::onMouseDrag(double dx, double dy){
+    // rotation sensitivity
+    const float sens = 0.005f;
+
+    float yaw = -static_cast<float>(dx) * sens;
+    float pitch = -static_cast<float>(dy) * sens;
+
+    float x[3], y[3], z[3];
+
+    // dostamce between camera and reference point
+    float diff[3];
+    for(int i = 0; i < 3; i++){
+        diff[i] = m_pref[i] - m_p0[i]; 
+    }
+    float d = std::sqrt(diff[0]*diff[0] + diff[1]*diff[1] + diff[2]*diff[2]);
+
+    // yaw
+    cameraAxes(x, y, z);
+    for(int i = 0; i < 3; i++){
+        m_pref[i] = m_p0[i] + d * (-std::sin(yaw) * x[i] - std::cos(yaw) * z[i]);
+    }
+
+
+    // pitch
+    cameraAxes(x, y, z);
+    for(int i = 0; i < 3; i++){
+        m_pref[i] = m_p0[i] + d * (std::sin(pitch) * y[i] - std::cos(pitch) * z[i]);
+        m_vup[i] = (std::cos(pitch) * y[i]) + (std::sin(pitch) * z[i]);
+    }
+
+    // rebuild the view
+    view(m_viewMat, m_p0, m_pref, m_vup);
+}
+
+
+
+void GeometryRender::cameraAxes(float x[3], float y[3], float z[3]) const{
+    for(int i = 0; i < 3; i++){
+        z[i] = m_p0[i] - m_pref[i];
+    }
+    normalize3(z);
+    cross3(m_vup, z, x);
+    normalize3(x);
+    cross3(z, x, y);
+}

@@ -60,4 +60,8 @@ private:
     float m_pref[3] = {0.0f, 0.0f, 0.0f};
     float m_vup[3] = {0.0f, 1.0f, 0.0f};
     Mat4x4 m_viewMat;
+
+    // helps mouse tracking
+    void onMouseDrag(double dx, double dy) override;
+    void cameraAxes(float x[3], float y[3], float z[3]) const;
 };

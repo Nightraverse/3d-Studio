@@ -72,7 +72,7 @@ public:
     float obliqueScale = 0.0f;
     float obliqueAngleRad = pi_f/4.0f;
     int projType = 0;
-    
+
     virtual void loadFile(const std::string& path) {}
 protected:
     // For debugging
@@ -85,6 +85,9 @@ protected:
     // moved from private to easily access from geometryrender
     int m_windowWidth = 0;
     int m_windowHeight = 0;
+
+    // for mouse handling
+    virtual void onMouseDrag(double dx, double dy) {}
     
 private:
     static void framebufferSizeCallback(GLFWwindow* w, int width, int height);	
@@ -95,5 +98,11 @@ private:
     
     // for rotation with mouse buttons
     static void keyCallBack(GLFWwindow* w, int key, int scancode, int action, int mods);
+
+    // for mouse event handling
+    static void cursorPosCallback(GLFWwindow* w, double x, double y);
+    double m_lastX = 0; 
+    double m_lastY = 0;
+    
 };
 

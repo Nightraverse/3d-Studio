@@ -52,6 +52,7 @@ OpenGLWindow::OpenGLWindow(const GlfwContext &x, std::string title, int width,
     glfwSetWindowUserPointer(m_window, this);
     glfwSetFramebufferSizeCallback(m_window, framebufferSizeCallback);
     glfwSetKeyCallback(m_window, keyCallBack);
+    glfwSetCursorPosCallback(m_window, cursorPosCallback);
     // TROUBLESHOOTING:std::cout << ">>> Callback registered, window " << m_window << std::endl;
 
     // Set redraw speed to one refresh cycle (VSync)
@@ -107,6 +108,21 @@ OpenGLWindow::OpenGLWindow(const GlfwContext &x, std::string title, int width,
 void OpenGLWindow::keyCallBack(GLFWwindow* w, int key, int /*scancode*/, int action, int /*mods*/) {
 	auto* self = static_cast<OpenGLWindow*>(glfwGetWindowUserPointer(w));
 	if (self) { self -> onKey(key, action); }
+}
+
+
+void OpenGLWindow::cursorPosCallback(GLFWwindow* w, double x, double y) {
+    auto* self = static_cast<OpenGLWindow*>(glfwGetWindowUserPointer(w));
+    if (!self) return;
+
+    double dx = x - self->m_lastX;
+    double dy = y - self->m_lastY;
+    self->m_lastX = x;  
+    self->m_lastY = y;
+
+    if (ImGui::GetIO().WantCaptureMouse) return;   // mouse is over the GUI
+    bool active = glfwGetMouseButton(w, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS || glfwGetKey(w, GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS;
+    if (active) self->onMouseDrag(dx, dy);
 }
 
 
