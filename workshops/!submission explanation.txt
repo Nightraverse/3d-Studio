@@ -1,0 +1,25 @@
+Changes made in part 2 (see original part 1 explanation below):
+
+-OpenGLWindow now has contains the implementation of Dear ImGUI. The function DrawGUI() draws the panel, which has the projection controls and OBJ file picker. 
+-O key no longer functions, it doesn’t do anything anymore. That functionality was replaced by the ImGUI code we were given
+-The vertex shader now also includes matrices P, V and M, which are used together in the calculation gl_Position = P * V * M * vec4(vPosition, 1.0)). It is no longer just the model matrix. 
+-Resizing: the resize callback also drives aspect ratio
+-The display() function builds P every frame, choosing parallel or perspective. Near is fixed at 0.1 while far is variable
+-Aspect ratio: left and right are now computed from the windows width divided by the windows height, so the front plane matches the size of the window
+-Camera: camera state is held with p0, pref and vup (initially (0,0,2), the origin and (0, 1, 0) respectively). V is built from them with the view() function. The key binds QWEASD move p0 and pref along the camera's axes. Additionally, a left mouse button drag click changes the cameras yaw and pitch. The distance, d, between the camera and the reference point are constants
+-Mouse input is handled with a cursor position callback in OpenGLWindow, which calls onMouseDrag, which is overridden in the renderer. This is ignored while the mouse is over the UI, it only triggers with a click and drag. 
+-Some new helpers functions were added, namely cameraAxes, moveCamera, and matrix functions taken mainly from matrices.cpp, those being normalize3 and cross3
+
+
+
+Original Part 1 Explanation:
+
+-Note: most of this is an extension of workshop 1, and a lot of the code in these files are left how they are. My code just adds onto this were needed. I'll try to clean it all up later on. 
+-The handling for OBJ loading and matrix handling are added in new files, instead of being put into the files that were already there. 
+-Data storage: A structure called Model (declared in fileReader.h) holds all the vertex positions as a flat vector of floats (x, y, z for each vertex). It stores each original OBJ face as a group of corners, and stores the triangulated result as a flat list with three corners per triangle. Each corner stores the position, texture-coordinate, and normal indices when supplied, but Part 1 only uses the position indices for drawing. When the information is not supplied, -1 is used as a placeholder. 
+-OBJ loading: "fileReader.cpp" reads the file, then converts its positive indices to zero-based indices. It then triangulates faces, centers the object and scales the positions to fit inside a unit cube. This doesn't make any OpenGL calls, since this is just manipulating the information within the supplied OBJ file. The "stages" describe in the comments are arbitrarily based on what the instructions in the OBJ files exercise described. 
+-Rendering and controls: The "GeometryRender" inherits from "OpenGLWindow". It loads the model, uploads its positions and triangle indices to OpenGL, and draws the indexed triangles in wire frame mode. It owns the model matrix, and then updates it when the arrow keys rotate the object, or I/J/K/L translate it. Pressing the "o" prompts for an OBJ filename in the terminal. On a successful load, the renderer replaces the mesh buffers and resets the model matrix.
+-Window and shaders: The file "GlfwContext" handles GLFW initialization and shutdown. "OpenGLWindow" controls the window, runs the event loop, handles resizing, and forwards key events to the renderer. "ShaderProgram" loads and compiles the shaders, links the shader program, and uploads uniforms. Lastly, "main.cpp" sets up these pieces and starts the program.
+-Matrix routines: The files "matrix.h" and "matrix.cpp" provide helpers to construct translation, scaling, and rotation matrices, and to apply transformations to the current model matrix. The matrices are stored as 16 floats in column-major order. The vertex shader applies the model matrix to each 3D position.
+
+See you in part 3!
