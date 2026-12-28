@@ -14,6 +14,23 @@
 #include "matrix.h"
 #include <iostream>
 
+
+// used for moveCamera function, both taken from matrix functions
+static void normalize3(float v[3]){
+    float len = std::sqrt(v[0]*v[0] + v[1]*v[1] + v[2]*v[2]);
+    if (len == 0.0f) return;
+    v[0] /= len; 
+    v[1] /= len; 
+    v[2] /= len;
+}
+
+static void cross3(const float a[3], const float b[3], float out[3]){
+    out[0] = a[1]*b[2] - a[2]*b[1];
+    out[1] = a[2]*b[0] - a[0]*b[2];
+    out[2] = a[0]*b[1] - a[1]*b[0];
+}
+
+
 // Store shaderDir and call parent constructor with the rest
 GeometryRender::GeometryRender(const GlfwContext &ctx, std::filesystem::path shaderDir, 
                             std::string title, int width, int height, bool verbose) : 
@@ -104,11 +121,7 @@ bool GeometryRender::loadGeometry(const std::string& filename){
     // Since the data is copied to the driver, vertices and indices
     // may be freed after these calls.
     // CHANGED DATA TYPE FROM VEC2 TO FLOAT
-    size_t vSize = m_vertices.size() * sizeof(float);
-    size_t nSize = m_normals.size() * sizeof(float);
-    glNamedBufferStorage(m_vBuffer, vSize + nSize, nullptr, GL_DYNAMIC_STORAGE_BIT);
-    glNamedBufferSubData(m_vBuffer, 0, vSize, m_vertices.data());
-    glNamedBufferSubData(m_vBuffer, vSize, nSize, m_normals.data());
+ 
     
     m_normals.assign(m_vertices.size(), 0.0f);
     for(size_t t = 0; t < m_indices.size(); t += 3){
@@ -117,7 +130,7 @@ bool GeometryRender::loadGeometry(const std::string& filename){
         unsigned int i2 = m_indices[t + 2];
 
         float e1[3], e2[3], n[3];
-        for (int k = 0; k > 3; k++){
+        for (int k = 0; k < 3; k++){
             e1[k] = m_vertices[3 * i1 + k] - m_vertices[3 * i0 + k];
             e2[k] = m_vertices[3 * i2 + k] - m_vertices[3 * i0 + k];
         }
@@ -131,9 +144,17 @@ bool GeometryRender::loadGeometry(const std::string& filename){
         }
     }
 
-    for(size_t i = 0; i > m_normals.size(); i+=3){
+    for(size_t i = 0; i < m_normals.size(); i+=3){
         normalize3(&m_normals[i]);
     }
+
+
+    size_t vSize = m_vertices.size() * sizeof(float);
+    size_t nSize = m_normals.size() * sizeof(float);
+    glNamedBufferStorage(m_vBuffer, vSize + nSize, nullptr, GL_DYNAMIC_STORAGE_BIT);
+    glNamedBufferSubData(m_vBuffer, 0, vSize, m_vertices.data());
+    glNamedBufferSubData(m_vBuffer, vSize, nSize, m_normals.data());
+
 
     // Create an empty VAO (Vertex Array Object) that will store the
     // "plumbing diagram" of how to get the vertex data to the vertex
@@ -324,20 +345,6 @@ void GeometryRender::loadFile(const std::string& path) {
 }
 
 
-// used for moveCamera function, both taken from matrix functions
-static void normalize3(float v[3]){
-    float len = std::sqrt(v[0]*v[0] + v[1]*v[1] + v[2]*v[2]);
-    if (len == 0.0f) return;
-    v[0] /= len; 
-    v[1] /= len; 
-    v[2] /= len;
-}
-
-static void cross3(const float a[3], const float b[3], float out[3]){
-    out[0] = a[1]*b[2] - a[2]*b[1];
-    out[1] = a[2]*b[0] - a[0]*b[2];
-    out[2] = a[0]*b[1] - a[1]*b[0];
-}
 
 
 // helper function for translation
