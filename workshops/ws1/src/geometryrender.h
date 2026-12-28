@@ -44,6 +44,7 @@ private:
     // Geometry data
     std::vector<float> m_vertices; // ORIGINALLY: std::vector<Vec2> m_vertices;	
     std::vector<unsigned int> m_indices;
+    std::vector<float> m_normals;
 
     bool loadGeometry(const std::string& filename);
     

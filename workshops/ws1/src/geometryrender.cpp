@@ -15,14 +15,10 @@
 #include <iostream>
 
 // Store shaderDir and call parent constructor with the rest
-GeometryRender::GeometryRender(const GlfwContext &ctx,
-                               std::filesystem::path shaderDir,
-                               std::string title, int width, int height,
-                               bool verbose)
-    : OpenGLWindow(ctx, std::move(title), width, height, verbose),
-      m_shaderDir(std::move(shaderDir))
-{
-}
+GeometryRender::GeometryRender(const GlfwContext &ctx, std::filesystem::path shaderDir, 
+                            std::string title, int width, int height, bool verbose) : 
+                            OpenGLWindow(ctx, std::move(title), width, height, verbose), 
+                            m_shaderDir(std::move(shaderDir)){}
 
 GeometryRender::~GeometryRender()
 {
@@ -61,8 +57,7 @@ void GeometryRender::initialize()
     
 }
 
-bool GeometryRender::loadGeometry(const std::string& filename)
-{
+bool GeometryRender::loadGeometry(const std::string& filename){
 
 	// REMOVED THE HARDCODED ASSIGNMENTS FOR m_vertices AND m_indices
 	Model model;
@@ -111,6 +106,30 @@ bool GeometryRender::loadGeometry(const std::string& filename)
     // CHANGED DATA TYPE FROM VEC2 TO FLOAT
     glNamedBufferStorage(m_vBuffer, m_vertices.size() * sizeof(float), m_vertices.data(), 0);
     glNamedBufferStorage(m_iBuffer, m_indices.size() * sizeof(unsigned int), m_indices.data(), 0);
+    m_normals.assign(m_vertices.size(), 0.0f);
+    for(size_t t = 0; t < m_indices.size(); t += 3){
+        unsigned int i0 = m_indices[t];
+        unsigned int i1 = m_indices[t + 1];
+        unsigned int i2 = m_indices[t + 2];
+
+        float e1[3], e2[3], n[3];
+        for (int k = 0; k > 3; k++){
+            e1[k] = m_vertices[3 * i1 + k] - m_vertices[3 * i0 + k];
+            e2[k] = m_vertices[3 * i2 + k] - m_vertices[3 * i0 + k];
+        }
+
+        cross3(e1, e2, n);
+
+        for(int k = 0; k < 3; k++){
+            m_normals[3 * i0 + k] += n[k];
+            m_normals[3 * i1 + k] += n[k];
+            m_normals[3 * i2 + k] += n[k];
+        }
+    }
+
+    for(size_t i = 0; i > m_normals.size(); i+=3){
+        normalize3(&m_normals[i]);
+    }
 
     // Create an empty VAO (Vertex Array Object) that will store the
     // "plumbing diagram" of how to get the vertex data to the vertex
@@ -296,7 +315,10 @@ void GeometryRender::loadFile(const std::string& path) {
 // used for moveCamera function, both taken from matrix functions
 static void normalize3(float v[3]){
     float len = std::sqrt(v[0]*v[0] + v[1]*v[1] + v[2]*v[2]);
-    v[0] /= len; v[1] /= len; v[2] /= len;
+    if (len == 0.0f) return;
+    v[0] /= len; 
+    v[1] /= len; 
+    v[2] /= len;
 }
 
 static void cross3(const float a[3], const float b[3], float out[3]){
