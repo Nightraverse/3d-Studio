@@ -154,6 +154,8 @@ bool GeometryRender::loadGeometry(const std::string& filename){
     glNamedBufferStorage(m_vBuffer, vSize + nSize, nullptr, GL_DYNAMIC_STORAGE_BIT);
     glNamedBufferSubData(m_vBuffer, 0, vSize, m_vertices.data());
     glNamedBufferSubData(m_vBuffer, vSize, nSize, m_normals.data());
+    glNamedBufferStorage(m_iBuffer, m_indices.size() * sizeof(unsigned int), m_indices.data(), 0);
+
 
 
     // Create an empty VAO (Vertex Array Object) that will store the
