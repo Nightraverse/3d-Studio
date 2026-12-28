@@ -104,8 +104,12 @@ bool GeometryRender::loadGeometry(const std::string& filename){
     // Since the data is copied to the driver, vertices and indices
     // may be freed after these calls.
     // CHANGED DATA TYPE FROM VEC2 TO FLOAT
-    glNamedBufferStorage(m_vBuffer, m_vertices.size() * sizeof(float), m_vertices.data(), 0);
-    glNamedBufferStorage(m_iBuffer, m_indices.size() * sizeof(unsigned int), m_indices.data(), 0);
+    size_t vSize = m_vertices.size() * sizeof(float);
+    size_t nSize = m_normals.size() * sizeof(float);
+    glNamedBufferStorage(m_vBuffer, vSize + nSize, nullptr, GL_DYNAMIC_STORAGE_BIT);
+    glNamedBufferSubData(m_vBuffer, 0, vSize, m_vertices.data());
+    glNamedBufferSubData(m_vBuffer, vSize, nSize, m_normals.data());
+    
     m_normals.assign(m_vertices.size(), 0.0f);
     for(size_t t = 0; t < m_indices.size(); t += 3){
         unsigned int i0 = m_indices[t];
@@ -161,7 +165,15 @@ bool GeometryRender::loadGeometry(const std::string& filename){
         throw std::runtime_error("Could not get attribute index of vPosition");
     }
 
-glVertexArrayAttribBinding(m_vao, attribIndex, bindingIndex);
+    GLint nAttrib = m_shader->attributeLocation("vNormal");
+    if(nAttrib >=0){
+        glVertexArrayVertexBuffer(m_vao, 1, m_vBuffer, vSize, 3 * sizeof(float));
+        glVertexArrayAttribBinding(m_vao, nAttrib, 1);
+        glVertexArrayAttribFormat(m_vao, nAttrib, 3, GL_FLOAT, GL_FALSE, 0);
+        glEnableVertexArrayAttrib(m_vao, nAttrib);
+    }
+
+    glVertexArrayAttribBinding(m_vao, attribIndex, bindingIndex);
 
     // Attribute 0 has 2 components each of type GL_FLOAT, not to be
     // normalized (GL_FALSE). It starts at byte offset 0 within each
@@ -241,7 +253,7 @@ void GeometryRender::display(){
     // from the element buffer of the currently bound VAO, starting at
     // byte offset 0.
     const size_t byteOffset = 0 * sizeof(unsigned int);
-    glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+    glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
     glDrawElements(GL_TRIANGLES, static_cast<GLsizei>(m_indices.size()), GL_UNSIGNED_INT, BUFFER_OFFSET(byteOffset));
 
     // Unbind the VAO and program to make failures loud.
