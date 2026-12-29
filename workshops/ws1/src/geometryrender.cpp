@@ -39,12 +39,13 @@ GeometryRender::GeometryRender(const GlfwContext &ctx, std::filesystem::path sha
                             OpenGLWindow(ctx, std::move(title), width, height, verbose), 
                             m_shaderDir(std::move(shaderDir)){}
 
-GeometryRender::~GeometryRender()
-{
+// destructor, deletes the buffers and vao
+GeometryRender::~GeometryRender(){
     makeCurrent();                       // delete in the right context
     glDeleteVertexArrays(1, &m_vao);       // deleting 0 is silently ignored
     glDeleteBuffers(1, &m_vBuffer);
     glDeleteBuffers(1, &m_iBuffer);
+    glDeleteTextures(1, &m_texture);
 }
 
 // Initialize OpenGL
@@ -101,7 +102,7 @@ bool GeometryRender::loadGeometry(const std::string& filename){
     glDeleteVertexArrays(1, &m_vao);
     glDeleteBuffers(1, &m_vBuffer);
     glDeleteBuffers(1, &m_iBuffer);
-    glDeleteTextures(1, &m_texture);
+    
 
 
     m_vertices = model.vertices;
@@ -223,9 +224,8 @@ bool GeometryRender::loadGeometry(const std::string& filename){
     return true;
 }
 
-void GeometryRender::LoadTexture(const std::string& filename){
+void GeometryRender::loadTexture(const std::string& filename){
     int width, height, channels;
-    // what the fuck
     stbi_set_flip_vertically_on_load(true);
     unsigned char* data = stbi_load(filename.c_str(), &width, &height, &channels, 4);
     if(!data){
@@ -233,7 +233,7 @@ void GeometryRender::LoadTexture(const std::string& filename){
         return;
     }
 
-    gldeleteTextures(1, &m_texture); // delete old texture if it exists
+    glDeleteTextures(1, &m_texture); // delete old texture if it exists
     glCreateTextures(GL_TEXTURE_2D, 1, &m_texture); // create new texture
     glTextureStorage2D(m_texture, 1, GL_RGBA8, width, height); // allocate storage for texture
     glTextureSubImage2D(m_texture, 0, 0, 0, width, height, GL_RGBA, GL_UNSIGNED_BYTE, data); // upload texture data
