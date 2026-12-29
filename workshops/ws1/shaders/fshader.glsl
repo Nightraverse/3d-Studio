@@ -11,9 +11,6 @@ void
 main(){
 
     // just the phong formula recreated
-
-    vec3 pos = fPos;
-    vec3 n = normalize(fNormal);
     
     // light and material
     vec3 Ia = vec3(0.1, 0.1, 0.1);
@@ -35,8 +32,6 @@ main(){
         vec3 r = reflect(-l, n);
         specular = Il * ks * pow(max(dot(r, v), 0.0), alpha);              // Il * ks * pow(max(dot(r, v), 0.0), alpha)
     }
-
-    vColor = ambient + diffuse + specular;
 
     fColor = vec4(ambient + diffuse + specular, 1.0);
 }

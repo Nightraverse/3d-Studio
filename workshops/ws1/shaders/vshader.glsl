@@ -7,7 +7,6 @@ uniform mat4 M;
 uniform mat4 V;
 uniform mat4 P;
 
-out vec3 vColor;
 out vec3 fPos;
 out vec3 fNormal;
 
