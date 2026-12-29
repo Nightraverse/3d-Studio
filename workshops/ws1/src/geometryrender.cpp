@@ -13,6 +13,8 @@
 #include <cmath>
 #include "matrix.h"
 #include <iostream>
+#define STB_IMAGE_IMPLEMENTATION
+#include "stb/stb_image.h"
 
 
 // used for moveCamera function, both taken from matrix functions
@@ -71,7 +73,8 @@ void GeometryRender::initialize()
         throw std::runtime_error("Could not load cube.obj");
     }
 
-    
+    // CHANGE FOR GIVEN FILE NAME WHEN GIVEN UI
+    loadTexture("bricks.bmp");
 }
 
 bool GeometryRender::loadGeometry(const std::string& filename){
@@ -98,6 +101,8 @@ bool GeometryRender::loadGeometry(const std::string& filename){
     glDeleteVertexArrays(1, &m_vao);
     glDeleteBuffers(1, &m_vBuffer);
     glDeleteBuffers(1, &m_iBuffer);
+    glDeleteTextures(1, &m_texture);
+
 
     m_vertices = model.vertices;
     m_indices = indices;
@@ -218,6 +223,28 @@ bool GeometryRender::loadGeometry(const std::string& filename){
     return true;
 }
 
+void GeometryRender::LoadTexture(const std::string& filename){
+    int width, height, channels;
+    // what the fuck
+    stbi_set_flip_vertically_on_load(true);
+    unsigned char* data = stbi_load(filename.c_str(), &width, &height, &channels, 4);
+    if(!data){
+        throw std::runtime_error("Failed to load texture: " + filename);
+        return;
+    }
+
+    gldeleteTextures(1, &m_texture); // delete old texture if it exists
+    glCreateTextures(GL_TEXTURE_2D, 1, &m_texture); // create new texture
+    glTextureStorage2D(m_texture, 1, GL_RGBA8, width, height); // allocate storage for texture
+    glTextureSubImage2D(m_texture, 0, 0, 0, width, height, GL_RGBA, GL_UNSIGNED_BYTE, data); // upload texture data
+    glTextureParameteri(m_texture, GL_TEXTURE_WRAP_S, GL_REPEAT); // set texture wrapping mode
+    glTextureParameteri(m_texture, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE); // set texture wrapping mode 
+    glTextureParameteri(m_texture, GL_TEXTURE_MIN_FILTER, GL_LINEAR); // set texture filtering mode
+    glTextureParameteri(m_texture, GL_TEXTURE_MAG_FILTER, GL_LINEAR); // set texture filtering mode
+
+    stbi_image_free(data); // the image data equivalent of free (malloc)
+}
+
 
 // Render object
 void GeometryRender::display(){
@@ -263,6 +290,10 @@ void GeometryRender::display(){
     // Select shader program and plumbing (VAO) to use.
     m_shader->use();
     
+    // to bind texture to the shader
+    glBindTextureUnit(0, m_texture);
+
+
     // Transfer the model matrix to the shader.
     m_shader->setUniform("M", m_modelMat, GL_FALSE); // MOVED FROM initialize()
     m_shader->setUniform("V", m_viewMat, GL_FALSE);   // for changing viewing angle

@@ -9,9 +9,11 @@ uniform mat4 P;
 
 out vec3 fPos;
 out vec3 fNormal;
+out vec3 fObjPos
 
 void main() {
     gl_Position = P * V * M * vec4(vPosition, 1.0);
     fPos = (V * M * vec4(vPosition, 1.0)).xyz;
     fNormal = mat3(V * M) * vNormal;
+    fObjPos = vPosition;
 }

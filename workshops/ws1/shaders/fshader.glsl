@@ -5,10 +5,12 @@ in vec3 fNormal;
 uniform mat4 V;
 out vec4 fColor;
 
+in vec3 fObjPos;
+layout(binding = 0) uniform sampler2D tex;
+
 
 // MOVED SOME COMMANDS FROM VERTEX SHADER TO FRAGMENT SHADER TO ACHIEVE PER-PIXEL LIGHTING
-void
-main(){
+void main(){
 
     // just the phong formula recreated
     
@@ -33,5 +35,11 @@ main(){
         specular = Il * ks * pow(max(dot(r, v), 0.0), alpha);              // Il * ks * pow(max(dot(r, v), 0.0), alpha)
     }
 
-    fColor = vec4(ambient + diffuse + specular, 1.0);
+    vec3 p = fobjPos;
+    // atan(p.z, p.x) / (2π) + 0.5
+    float u = atan(p.z, p.x) / (2.0 * 3.14159265358979323846) + 0.5;
+    // asin(p.y / length(p)) / π + 0.5
+    float v = asin(p.y / length(p)) / 3.14159265358979323846 + 0.5;
+    vec3 texColor = texture(tex, vec2(u, v)).rgb;
+    fColor = vec4((ambient + diffuse) * texColor + specular, 1.0);
 }
