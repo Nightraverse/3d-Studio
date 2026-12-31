@@ -8,18 +8,22 @@ out vec4 fColor;
 in vec3 fObjPos;
 layout(binding = 0) uniform sampler2D tex;
 
+uniform vec3 Ia;
+uniform vec3 Il;
+uniform vec3 ka;
+uniform vec3 kd;
+uniform vec3 ks;
+uniform vec3 lightPos;
+uniform float alpha;
+
 
 // MOVED SOME COMMANDS FROM VERTEX SHADER TO FRAGMENT SHADER TO ACHIEVE PER-PIXEL LIGHTING
 void main(){
 
     // just the phong formula recreated
     
-    // light and material
-    vec3 Ia = vec3(0.1, 0.1, 0.1);
-    vec3 Il = vec3(0.4, 0.4, 0.2);
-    vec3 ka = vec3(1.0), kd = vec3(1.0), ks = vec3(1.0);
-    float alpha = 15.0;
-    vec4 lightWorld = vec4(1.0, 1.0, 2.0, 1.0);
+  
+    vec4 lightWorld = vec4(lightPos, 1.0)
 
     // everything in view space
     vec3 pos = fPos;

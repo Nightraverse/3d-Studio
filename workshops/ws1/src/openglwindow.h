@@ -61,8 +61,6 @@ public:
     std::string getTitle(void) const { return m_title; }
 
     void DrawGui();
-    // Change these variables to be class variables instead of static
-    // and delete the static declarations below
     std::string objFileName;
     std::string objFilePath;
 
@@ -72,6 +70,11 @@ public:
     float obliqueScale = 0.0f;
     float obliqueAngleRad = pi_f/4.0f;
     int projType = 0;
+    float Ia[3] = {0.1f, 0.1f, 0.1f};
+    float Il[3] = {0.4f, 0.4f, 1.0f};
+    float ka[3] = {1f, 1f, 1f}, kd[3] = {1f, 1f, 1f}, ks[3] = {1f, 1f, 1f};
+    float lightPos[3] = {0.0f, 5.0f, 5.0f};
+    float alpha = 15.0f;
 
     virtual void loadFile(const std::string& path) {}
 protected:

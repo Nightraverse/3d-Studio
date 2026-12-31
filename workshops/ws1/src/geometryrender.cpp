@@ -299,6 +299,14 @@ void GeometryRender::display(){
     m_shader->setUniform("V", m_viewMat, GL_FALSE);   // for changing viewing angle
     m_shader->setUniform("P", P, GL_FALSE); // something about the perspectives
 
+    m_shader->setUniform("Ia", Ia);
+    m_shader->setUniform("Il", Il);
+    m_shader->setUniform("ka", ka);
+    m_shader->setUniform("kd", kd);
+    m_shader->setUniform("ks", ks);
+    m_shader->setUniform("lightPos", lightPos);
+    m_shader->setUniform("alpha", &alpha);
+
     glBindVertexArray(m_vao);
     
     // Draw primitives as triangles (GL_TRIANGLES). Read
