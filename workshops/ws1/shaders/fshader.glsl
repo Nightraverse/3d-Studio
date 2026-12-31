@@ -15,6 +15,7 @@ uniform vec3 kd;
 uniform vec3 ks;
 uniform vec3 lightPos;
 uniform float alpha;
+uniform bool useTexture;
 
 
 // MOVED SOME COMMANDS FROM VERTEX SHADER TO FRAGMENT SHADER TO ACHIEVE PER-PIXEL LIGHTING
@@ -45,5 +46,6 @@ void main(){
     // asin(p.y / length(p)) / π + 0.5
     float texV = asin(p.y / length(p)) / 3.14159265358979323846 + 0.5;
     vec3 texColor = texture(tex, vec2(texU, texV)).rgb;
+    if (!useTexture) {texColor = vec3(1.0, 1.0, 1.0);}
     fColor = vec4((ambient + diffuse) * texColor + specular, 1.0);
 }

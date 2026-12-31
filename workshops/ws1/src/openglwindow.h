@@ -75,6 +75,7 @@ public:
     float ka[3] = {1.0f, 1.0f, 1.0f}, kd[3] = {1.0f, 1.0f, 1.0f}, ks[3] = {1.0f, 1.0f, 1.0f};
     float lightPos[3] = {1.0f, 1.0f, 2.0f};
     float alpha = 15.0f;
+    bool useTexture = true;
 
     virtual void loadFile(const std::string& path) {}
 protected:

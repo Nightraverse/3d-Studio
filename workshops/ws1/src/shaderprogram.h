@@ -53,6 +53,10 @@ public:
         glProgramUniform3fv(program(), uniformLocation(name), 1, v);
     }
 
+    void setUniform(const std::string& name, int value) const {
+        glProgramUniform1i(program(), uniformLocation(name), value);
+    }
+
 
 
     

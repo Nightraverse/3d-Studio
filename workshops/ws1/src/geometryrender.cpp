@@ -306,6 +306,7 @@ void GeometryRender::display(){
     m_shader->setUniform("ks", ks);
     m_shader->setUniform("lightPos", lightPos);
     m_shader->setUniform("alpha", alpha);
+    m_shader->setUniform("useTexture", useTexture);
 
     glBindVertexArray(m_vao);
     
