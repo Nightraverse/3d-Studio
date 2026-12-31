@@ -45,10 +45,14 @@ public:
     void setUniform(const std::string& name, const Mat4x4 m, GLboolean transpose) const {
         glProgramUniformMatrix4fv (program(), uniformLocation (name), 1, transpose, m);
     }
-
-    void setVec3Uniform(const float v[3]){
-        glProgramUniform3fv(program(), uniformLocation("v"), 1, v);
+    void setUniform(const std::string& name, float value) const {
+        glProgramUniform1f(program(), uniformLocation(name), value);
     }
+
+    void setUniform(const std::string& name, const float v[3]) const {
+        glProgramUniform3fv(program(), uniformLocation(name), 1, v);
+    }
+
 
 
     

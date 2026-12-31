@@ -23,7 +23,7 @@ void main(){
     // just the phong formula recreated
     
   
-    vec4 lightWorld = vec4(lightPos, 1.0)
+    vec4 lightWorld = vec4(lightPos, 1.0);
 
     // everything in view space
     vec3 pos = fPos;

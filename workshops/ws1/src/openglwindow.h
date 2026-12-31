@@ -71,9 +71,9 @@ public:
     float obliqueAngleRad = pi_f/4.0f;
     int projType = 0;
     float Ia[3] = {0.1f, 0.1f, 0.1f};
-    float Il[3] = {0.4f, 0.4f, 1.0f};
-    float ka[3] = {1f, 1f, 1f}, kd[3] = {1f, 1f, 1f}, ks[3] = {1f, 1f, 1f};
-    float lightPos[3] = {0.0f, 5.0f, 5.0f};
+    float Il[3] = {0.4f, 0.4f, 0.2f};
+    float ka[3] = {1.0f, 1.0f, 1.0f}, kd[3] = {1.0f, 1.0f, 1.0f}, ks[3] = {1.0f, 1.0f, 1.0f};
+    float lightPos[3] = {1.0f, 1.0f, 2.0f};
     float alpha = 15.0f;
 
     virtual void loadFile(const std::string& path) {}
