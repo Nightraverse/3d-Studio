@@ -1,3 +1,3 @@
 TO RUN - All you need is this:
-cd /home/ens26/ens26thz/Documents/Computer Graphics/3d studio/workshops
+cd "/home/ens26/ens26thz/Documents/Computer Graphics/3d studio/workshops"
 make ws1 && ./build/ws1main ws1/shaders 

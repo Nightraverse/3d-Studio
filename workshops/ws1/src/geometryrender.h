@@ -27,7 +27,7 @@ GeometryRender(const GlfwContext &ctx, std::filesystem::path shaderDir,
     void loadFile(const std::string& path) override;
     void moveCamera(float dx, float dy, float dz);
 
-    GLUint m_texture = 0;
+    GLuint m_texture = 0;
     void loadTexture(const std::string& filename);
     
 private:
